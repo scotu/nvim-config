@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+case "${1:-}" in
+  --staged)
+    git checkout-index --all --prefix="$tmp/src/"
+    cd "$tmp/src"
+    ;;
+  '') ;;
+  *) echo 'Usage: tests/check [--staged]' >&2; exit 2 ;;
+esac
+# Keep the real config, plugins, credentials and logs outside this test.
+mkdir -p "$tmp/home" "$tmp/bin"
+env -i HOME="$tmp/home" PATH="$tmp/bin" NVIM_LOG_FILE="$tmp/nvim.log" \
+  "$(command -v nvim)" --headless -u NONE -i NONE -n -l tests/check.lua "${1:-}"
