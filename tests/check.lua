@@ -18,7 +18,7 @@ vim.pack.add = function(specs)
     seen[name] = true
   end
 end
-for _, mod in ipairs({ "cyberdream", "blink.cmp", "conform", "herdr-nvim" }) do
+for _, mod in ipairs({ "cyberdream", "blink.cmp", "conform", "herdr-nvim", "render-markdown" }) do
   package.loaded[mod] = { setup = function() end }
 end
 package.loaded["nvim-treesitter"] = { install = function() end }
